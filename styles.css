@@ -279,7 +279,7 @@ button { font: inherit; color: inherit; }
 .prof__links .btn { text-transform: none; letter-spacing: 0; }
 
 /* ---------- Galeria 3D ---------- */
-.gallery { position: relative; height: 420vh; background: radial-gradient(ellipse 70% 40% at 50% 60%, rgba(255,225,26,.08), transparent 70%), var(--bg); }
+.gallery { position: relative; height: 360vh; background: radial-gradient(ellipse 70% 40% at 50% 60%, rgba(255,225,26,.08), transparent 70%), var(--bg); }
 .gallery__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding-top: 64px; }
 .gallery__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
 .gallery__head .title { margin-bottom: .5rem; font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.6rem); }
