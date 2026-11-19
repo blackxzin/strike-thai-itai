@@ -138,7 +138,7 @@ function animateCounter(el) {
   const from = Number(el.dataset.from ?? 0);
   const decimals = Number(el.dataset.decimals ?? 0);
   const format = (v) => v.toFixed(decimals).replace('.', ',');
-  if (!Number.isFinite(to) || reduceMotion) { el.textContent = format(to); return; }
+  if (!Number.isFinite(to)) { el.textContent = format(to); return; }
   const start = performance.now();
   const step = (now) => {
     const p = clamp((now - start) / COUNTER_MS, 0, 1);
@@ -151,7 +151,7 @@ function animateCounter(el) {
 /* ---------- Entrada ao rolar ---------- */
 function setupReveal() {
   const items = $$('.reveal, .js-count');
-  if (reduceMotion || !('IntersectionObserver' in window)) {
+  if (!('IntersectionObserver' in window)) {
     items.forEach((el) => el.classList.add('is-visible'));
     return;
   }
@@ -209,7 +209,7 @@ function setupSchedule() {
       t.tabIndex = isOn ? 0 : -1;
       const panel = $(`#${t.getAttribute('aria-controls')}`);
       panel.hidden = !isOn;
-      if (isOn && !reduceMotion) { panel.classList.remove('is-entering'); void panel.offsetWidth; panel.classList.add('is-entering'); }
+      if (isOn) { panel.classList.remove('is-entering'); void panel.offsetWidth; panel.classList.add('is-entering'); }
     });
     if (focus) tab.focus();
     applyFilter();
@@ -284,21 +284,29 @@ function setupGallery() {
     const span = section.offsetHeight - window.innerHeight;
     return top + (index / (total - 1)) * span;
   };
+  // Modo calmo: o anel gira por toque (setas, deslizar ou tocar na foto do lado).
+  let turn = 0;
+  const rotateTo = (nextTurn) => {
+    turn = nextTurn;
+    ring.style.setProperty('--angle', `${(-turn * step).toFixed(2)}deg`);
+    setActive(((turn % total) + total) % total);
+  };
   const go = (delta) => {
+    if (reduceMotion) { rotateTo(turn + delta); return; }
     const next = (current + delta + total) % total;
-    if (reduceMotion) {
-      items[next].scrollIntoView({ inline: 'center', block: 'nearest' });
-      setActive(next);
-    } else {
-      window.scrollTo({ top: progressToScroll(next), behavior: 'smooth' });
-    }
+    window.scrollTo({ top: progressToScroll(next), behavior: 'smooth' });
   };
   $('.js-gal-prev').addEventListener('click', () => go(-1));
   $('.js-gal-next').addEventListener('click', () => go(1));
   setActive(0);
 
   setupLightbox(items, setActive);
-  if (reduceMotion) return null;
+  if (reduceMotion) {
+    const hint = $('.gallery__hint');
+    if (hint) hint.textContent = 'Deslize ou use as setas';
+    setupRingTouch(ring, items, () => current, total, (delta) => go(delta));
+    return null;
+  }
 
   return () => {
     const rect = section.getBoundingClientRect();
@@ -313,6 +321,37 @@ function setupGallery() {
     ring.style.setProperty('--angle', `${(-eased * step).toFixed(2)}deg`);
     setActive(Math.round(eased));
   };
+}
+
+const SWIPE_MIN_PX = 40;
+
+function setupRingTouch(ring, items, getCurrent, total, go) {
+  const stage = ring.parentElement;
+  let startX = null;
+  let swiped = false;
+  stage.addEventListener('pointerdown', (event) => { startX = event.clientX; swiped = false; });
+  stage.addEventListener('pointerup', (event) => {
+    if (startX === null) return;
+    const dx = event.clientX - startX;
+    startX = null;
+    if (Math.abs(dx) < SWIPE_MIN_PX) return;
+    swiped = true;
+    go(dx < 0 ? 1 : -1);
+  });
+  // Toque numa foto do lado gira até ela; só a foto da frente abre ampliada.
+  ring.addEventListener('click', (event) => {
+    const item = event.target.closest('.ring__item');
+    if (!item) return;
+    if (swiped) { event.stopPropagation(); swiped = false; return; }
+    const index = items.indexOf(item);
+    const current = getCurrent();
+    if (index === current) return;
+    event.stopPropagation();
+    let delta = index - current;
+    if (delta > total / 2) delta -= total;
+    if (delta < -total / 2) delta += total;
+    go(delta);
+  }, true);
 }
 
 function setupLightbox(items, setActive) {
