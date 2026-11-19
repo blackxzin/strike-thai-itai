@@ -1,26 +1,26 @@
-# Strike Thai Itaí: o que pedir ao cliente antes de publicar
+# Strike Thai Itaí: pendências (versão 2, com material do cliente)
 
-Tudo marcado no site com etiqueta amarela "A CONFIRMAR / TROCAR" depende destes itens.
+## Já no site
+- Logo Strike Thai Itaí, selo Rodrigo Biazon (RB 1998) e cores amarelo/preto da marca
+- Modalidades: jiu-jitsu, muay thai, boxe e MMA, com turmas e idades do cartaz da grade
+- Grade de aulas completa (seg/qua/sex, ter/qui, sábado), com filtro e destaque da aula acontecendo agora
+- Aula experimental grátis (confirmada nos cartazes)
+- Professor: faixa preta 3º grau de jiu-jitsu (CBJJP/IPJJF), grau preto de muay thai (CBMT/BT), CREF 213661-G/SP (bio do Instagram)
+- Regras do tatame, parceiros (Auto Posto Imperial e iGO Mobilidade), contatos do Rodrigo e da Aline, e-mail, Instagram e YouTube
+- Mini galeria 3D com 10 fotos (zip do cliente + Instagram)
 
-- [ ] 5 a 10 fotos reais (treino, fachada, professor). Ideal: horizontais para o topo, verticais para as seções.
-- [x] Instagram: https://www.instagram.com/rodrigobiazonbjj/ (já no site). Falta: logo, se houver.
-- [ ] O @ do Instagram tem "bjj": a academia também dá jiu-jitsu? Só incluir no site se confirmar.
-- [ ] Modalidades oferecidas além do muay thai (se houver) e grade de aulas (dias, horários, turmas).
-- [ ] Existe aula experimental? É grátis? Como funciona?
-- [ ] Podemos citar preços/planos no site?
-- [ ] Nome e apresentação curta do professor (Rodrigo Biazon?), com foto.
+## Confirmar com o cliente
+- [ ] "Rodrigo Biazon no tatame desde 1998": o 1998 do selo RB é o ano em que ele começou? (aparece nos números da página)
+- [ ] Pode mostrar o telefone e o nome da Aline Ribeiro e o e-mail digo.jj@hotmail.com no rodapé?
+- [ ] MMA: tem turma própria ou é o "Combate"/"Sparring" das 21h? (hoje o card do MMA mostra esses dois treinos)
+- [ ] Fotos com crianças e adolescentes (graduação e boxe): os responsáveis autorizam aparecer no site?
+- [ ] Fotos em maior resolução da estrutura e dos treinos (as do Instagram vieram em 640 px)
 - [ ] Domínio próprio (opcional), ex.: strikethaiitai.com.br
 
-## Onde trocar cada coisa
-
-| Item | Arquivo | Como |
-|---|---|---|
-| Fotos | `index.html` | Trocar cada `<div class="ph">` pelo `<picture>` do comentário `TROCAR` logo acima. Salvar em `assets/fotos/` em WebP (máx. ~1600px de largura). |
-| Foto de fundo do topo | `index.html` (seção `hero`) | Mesma ideia, e remover o `<span class="todo-tag hero__todo">`. |
-| Instagram | `main.js` | Preencher `INSTAGRAM_URL` em `SITE_CONFIG`. Vazio = link escondido. |
-| Mensagem do WhatsApp | `main.js` | `WHATSAPP_MESSAGE`. |
-| Professor | `index.html` (seção `professor`) | Trocar a etiqueta e o texto em itálico. |
-| Modalidades / grade | `index.html` | Trocar as etiquetas amarelas e o bloco "Grade de aulas". |
-| Aula experimental | `index.html` | Só escrever "aula experimental grátis" se o cliente confirmar. |
-
-Antes de publicar a versão final, buscar por `todo-tag`, `ph` e `TROCAR` no `index.html`: não pode sobrar nenhum.
+## Onde trocar
+| Item | Arquivo |
+|---|---|
+| Fotos da galeria | `assets/img/g-*.webp` e a lista `.ring` no `index.html` |
+| Grade de aulas | seção `#grade` do `index.html` (cada aula tem `data-start`/`data-end` em minutos) |
+| Mensagens do WhatsApp | `SITE_CONFIG.MESSAGES` no `main.js` |
+| Horário de funcionamento | `OPENING_HOURS` no `main.js` e seção `#como-chegar` |

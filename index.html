@@ -3,28 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Strike Thai Itaí | Muay thai em Itaí SP · Academia de artes marciais</title>
-  <meta name="description" content="Strike Thai Itaí: academia de artes marciais em Itaí, SP. Muay thai em Itaí SP com disciplina e respeito. R. Salvador de Freitas, 959, Centro. Chame no WhatsApp (14) 99711-3372.">
-  <meta name="theme-color" content="#0e0e0f">
+  <title>Strike Thai Itaí | Jiu-jitsu, Muay Thai, Boxe e MMA em Itaí SP</title>
+  <meta name="description" content="Strike Thai Itaí: academia de artes marciais em Itaí, SP. Jiu-jitsu, muay thai em Itaí SP, boxe e MMA para kids, juvenil, feminino e adulto. Aula experimental grátis. R. Salvador de Freitas, 959, Centro.">
+  <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://strike-thai-itai.vercel.app/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-  <!-- Open Graph (link bonito no WhatsApp) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Strike Thai Itaí">
-  <meta property="og:title" content="Strike Thai Itaí | Muay thai em Itaí SP">
-  <meta property="og:description" content="Academia de artes marciais em Itaí, SP. Nota 5,0 no Google. Chame no WhatsApp e combine sua primeira aula.">
+  <meta property="og:title" content="Strike Thai Itaí | Jiu-jitsu, Muay Thai, Boxe e MMA">
+  <meta property="og:description" content="Escola de artes marciais em Itaí, SP. Nota 5,0 no Google. Faça uma aula experimental grátis.">
   <meta property="og:url" content="https://strike-thai-itai.vercel.app/">
   <meta property="og:image" content="https://strike-thai-itai.vercel.app/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Strike Thai Itaí, muay thai em Itaí SP">
+  <meta property="og:image:alt" content="Logo Strike Thai Itaí com o selo Rodrigo Biazon">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/logo-strike-thai.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js');</script>
 
@@ -33,10 +33,12 @@
     "@context": "https://schema.org",
     "@type": "ExerciseGym",
     "name": "Strike Thai Itaí",
-    "description": "Academia de artes marciais (muay thai) em Itaí, SP.",
+    "description": "Escola de artes marciais e esportes de combate em Itaí, SP: jiu-jitsu, muay thai, boxe e MMA.",
     "url": "https://strike-thai-itai.vercel.app/",
     "image": "https://strike-thai-itai.vercel.app/assets/og-image.png",
+    "logo": "https://strike-thai-itai.vercel.app/assets/img/selo-rb.webp",
     "telephone": "+55-14-99711-3372",
+    "email": "digo.jj@hotmail.com",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "R. Salvador de Freitas, 959, Centro",
@@ -47,189 +49,375 @@
     },
     "geo": { "@type": "GeoCoordinates", "latitude": -23.41684, "longitude": -49.0912028 },
     "hasMap": "https://www.google.com/maps/place/Strike+Thai+Ita%C3%AD/",
-    "sameAs": ["https://www.instagram.com/rodrigobiazonbjj/"],
+    "sameAs": ["https://www.instagram.com/rodrigobiazonbjj/", "https://www.youtube.com/@rodrigobiazonbjj"],
     "openingHoursSpecification": [
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:00", "closes": "21:30" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "13:00", "closes": "15:00" }
     ],
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "bestRating": "5", "reviewCount": "4" }
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "bestRating": "5", "reviewCount": "4" },
+    "employee": { "@type": "Person", "name": "Rodrigo Biazon", "jobTitle": "Professor de jiu-jitsu e muay thai" }
   }
   </script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="topbar" id="topo">
+  <!-- Abertura -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <img class="loader__logo" src="assets/img/logo-strike-thai.webp" alt="" width="900" height="345">
+      <img class="loader__itai" src="assets/img/logo-itai.webp" alt="" width="362" height="155">
+      <p class="loader__label">Aquecendo</p>
+    </div>
+    <span class="loader__count js-loader-count">0</span>
+  </div>
+
+  <header class="topbar">
     <div class="container topbar__inner">
       <a class="brand" href="#topo" aria-label="Strike Thai Itaí, início">
-        <span class="brand__mark" aria-hidden="true">S</span>
-        <span class="brand__name">Strike Thai <span>Itaí</span></span>
+        <img src="assets/img/selo-rb.webp" alt="" width="40" height="40" class="brand__seal">
+        <img src="assets/img/logo-strike-thai.webp" alt="" width="120" height="46" class="brand__word">
       </a>
       <nav class="nav" aria-label="Seções">
-        <a href="#sobre">Sobre</a>
         <a href="#modalidades">Modalidades</a>
-        <a href="#horarios">Horários</a>
+        <a href="#grade">Grade</a>
+        <a href="#professor">Professor</a>
+        <a href="#galeria">Galeria</a>
         <a href="#como-chegar">Como chegar</a>
       </nav>
-      <a class="btn btn--wa btn--sm js-wa" href="https://wa.me/5514997113372" target="_blank" rel="noopener">
-        <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-        <span>WhatsApp</span>
-      </a>
+      <a class="btn btn--yellow btn--sm js-wa" data-msg="aula" href="https://wa.me/5514997113372" target="_blank" rel="noopener">Aula grátis</a>
     </div>
   </header>
 
   <main id="conteudo">
     <!-- HERO -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__bg" aria-hidden="true">
-        <!-- TROCAR: substituir por foto real de treino, ex.:
-             <picture><source srcset="assets/fotos/hero.webp" type="image/webp"><img src="assets/fotos/hero.jpg" alt="" fetchpriority="high"></picture> -->
-        <div class="hero__placeholder"></div>
-      </div>
-      <span class="todo-tag hero__todo">Fundo: trocar pela foto real de treino</span>
-      <div class="container hero__content">
-        <p class="eyebrow">Academia de artes marciais · Itaí, SP</p>
-        <h1 id="hero-title" class="hero__title">Strike Thai <span>Itaí</span></h1>
-        <p class="hero__lead">Muay thai com disciplina, respeito e dedicação, no centro de Itaí.</p>
-        <div class="hero__actions">
-          <a class="btn btn--wa btn--lg js-wa" href="https://wa.me/5514997113372" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-            Chamar no WhatsApp
-          </a>
-          <a class="btn btn--ghost btn--lg" href="https://www.google.com/maps/place/Strike+Thai+Ita%C3%AD/" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-            Como chegar
-          </a>
-        </div>
-        <p class="hero__meta">
-          <a href="tel:+5514997113372">(14) 99711-3372</a>
-          <span aria-hidden="true">·</span>
-          R. Salvador de Freitas, 959, Centro
-        </p>
-      </div>
-    </section>
-
-    <!-- FAIXA DE CONFIANÇA -->
-    <section class="trust" aria-label="Destaques">
-      <ul class="container trust__list">
-        <li class="trust__item">
-          <span class="stars" aria-hidden="true">★★★★★</span>
-          <span><strong><span class="js-count" data-to="5">5,0</span> no Google</strong><small>com base em 4 avaliações</small></span>
-        </li>
-        <li class="trust__item">
-          <svg class="icon icon--red" aria-hidden="true"><use href="#i-glove"/></svg>
-          <span><strong>Muay thai em Itaí</strong><small>Centro da cidade</small></span>
-        </li>
-        <li class="trust__item">
-          <svg class="icon icon--red" aria-hidden="true"><use href="#i-clock"/></svg>
-          <span><strong>Seg a sáb</strong><small>Seg–sex 7h–21h30 · Sáb 13h–15h</small></span>
-        </li>
-      </ul>
-    </section>
-
-    <!-- SOBRE -->
-    <section class="section" id="sobre" aria-labelledby="sobre-title">
-      <div class="container split">
-        <div class="reveal">
-          <p class="kicker">A academia</p>
-          <h2 id="sobre-title" class="title">Mais que treino de luta</h2>
-          <p>A Strike Thai Itaí é uma academia de muay thai no centro de Itaí. Aqui o treino trabalha técnica, condicionamento e cabeça, num ambiente de respeito entre quem treina.</p>
-          <p>É o que os próprios alunos contam: além da luta, o tatame ensina <strong>disciplina, respeito, dedicação, humildade e companheirismo</strong>.</p>
-          <a class="link-arrow js-wa" href="https://wa.me/5514997113372" target="_blank" rel="noopener">Quer conhecer? Chame no WhatsApp e combine sua primeira aula</a>
-        </div>
-        <figure class="photo reveal">
-          <!-- TROCAR: <picture><source srcset="assets/fotos/academia.webp" type="image/webp"><img src="assets/fotos/academia.jpg" alt="Alunos treinando muay thai na Strike Thai Itaí" loading="lazy" width="800" height="1000"></picture> -->
-          <div class="ph" role="img" aria-label="Espaço reservado para foto do treino">
-            <span>Trocar pela foto real<br><small>treino ou fachada</small></span>
+    <section class="hero" id="topo" aria-labelledby="hero-title">
+      <div class="hero__streaks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Escola de artes marciais · Itaí, SP</p>
+          <h1 id="hero-title" class="hero__logo">
+            <span class="sr-only">Strike Thai Itaí</span>
+            <img src="assets/img/logo-strike-thai.webp" alt="" width="900" height="345" class="hero__word" fetchpriority="high">
+            <img src="assets/img/logo-itai.webp" alt="" width="362" height="155" class="hero__itai">
+          </h1>
+          <ul class="hero__mods" aria-label="Modalidades">
+            <li>Jiu-jitsu</li><li>Muay thai</li><li>Boxe</li><li>MMA</li>
+          </ul>
+          <p class="hero__lead">Mais que lutas, <strong>formamos pessoas.</strong> Do kids ao adulto, do iniciante ao avançado.</p>
+          <div class="hero__actions">
+            <a class="btn btn--yellow btn--lg js-wa" data-msg="aula" href="https://wa.me/5514997113372" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+              Chamar no WhatsApp
+            </a>
+            <a class="btn btn--ghost btn--lg" href="https://www.google.com/maps/place/Strike+Thai+Ita%C3%AD/" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              Como chegar
+            </a>
           </div>
-        </figure>
+          <p class="hero__meta">
+            <span class="hero__free">Aula experimental grátis</span>
+            <a href="tel:+5514997113372">(14) 99711-3372</a> · Centro, Itaí
+          </p>
+        </div>
+
+        <div class="hero__stage js-tilt-stage" aria-hidden="true">
+          <div class="coin js-coin">
+            <div class="coin__spin">
+              <div class="coin__face coin__face--front"><img src="assets/img/selo-rb.webp" alt="" width="600" height="623"></div>
+              <div class="coin__edge"></div>
+              <div class="coin__face coin__face--back">
+                <img src="assets/img/logo-strike-thai.webp" alt="" width="900" height="345">
+                <img src="assets/img/logo-itai.webp" alt="" width="362" height="155" class="coin__itai">
+              </div>
+            </div>
+            <div class="coin__shadow"></div>
+          </div>
+        </div>
       </div>
+      <a class="hero__scroll" href="#manifesto">Role <span aria-hidden="true">↓</span></a>
     </section>
 
-    <!-- MODALIDADES E PARA QUEM É -->
-    <section class="section section--alt" id="modalidades" aria-labelledby="mod-title">
+    <!-- FITAS -->
+    <div class="tapes" aria-hidden="true">
+      <div class="tape tape--a"><div class="tape__track">
+        <span>Jiu-jitsu</span><b>✦</b><span>Muay thai</span><b>✦</b><span>Boxe</span><b>✦</b><span>MMA</span><b>✦</b><span>Aula experimental grátis</span><b>✦</b>
+        <span>Jiu-jitsu</span><b>✦</b><span>Muay thai</span><b>✦</b><span>Boxe</span><b>✦</b><span>MMA</span><b>✦</b><span>Aula experimental grátis</span><b>✦</b>
+      </div></div>
+      <div class="tape tape--b"><div class="tape__track">
+        <span>Disciplina</span><b>●</b><span>Respeito</span><b>●</b><span>Evolução</span><b>●</b><span>Oss</span><b>●</b>
+        <span>Disciplina</span><b>●</b><span>Respeito</span><b>●</b><span>Evolução</span><b>●</b><span>Oss</span><b>●</b>
+        <span>Disciplina</span><b>●</b><span>Respeito</span><b>●</b><span>Evolução</span><b>●</b><span>Oss</span><b>●</b>
+      </div></div>
+    </div>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto" id="manifesto" aria-label="Nossa filosofia">
       <div class="container">
-        <div class="section__head reveal">
-          <p class="kicker">Modalidades</p>
-          <h2 id="mod-title" class="title">Muay thai para quem quer começar ou evoluir</h2>
-        </div>
-
-        <article class="feature reveal">
-          <div class="feature__text">
-            <span class="badge">Destaque</span>
-            <h3>Muay thai</h3>
-            <p>A arte marcial tailandesa conhecida como “a arte das oito armas”: socos, chutes, joelhadas e cotoveladas. Treino completo de técnica, ritmo e resistência.</p>
-          </div>
-          <div class="feature__todo">
-            <span class="todo-tag">Outras modalidades: confirmar com a academia</span>
-          </div>
-        </article>
-
-        <h3 class="subtitle reveal">Para quem é</h3>
-        <ul class="cards">
-          <li class="card reveal">
-            <svg class="icon card__icon" aria-hidden="true"><use href="#i-start"/></svg>
-            <h4>Nunca treinou</h4>
-            <p>Conte no WhatsApp que é sua primeira vez. A equipe explica como funciona e combina sua primeira aula.</p>
-          </li>
-          <li class="card reveal">
-            <svg class="icon card__icon" aria-hidden="true"><use href="#i-bolt"/></svg>
-            <h4>Condicionamento</h4>
-            <p>Para quem quer um treino intenso, diferente da rotina de academia, e gosta de suar com propósito.</p>
-          </li>
-          <li class="card reveal">
-            <svg class="icon card__icon" aria-hidden="true"><use href="#i-glove"/></svg>
-            <h4>Quem quer lutar</h4>
-            <p>Para quem quer se aprofundar na técnica do muay thai e treinar com foco e disciplina.</p>
-          </li>
+        <p class="kicker">Nossa filosofia</p>
+        <p class="manifesto__text js-words">Mais que ensinar a lutar, ensinamos respeito, disciplina, união e valores. Aqui cada treino é um passo de evolução, e quem entra no tatame vira parte da família.</p>
+        <ul class="stats">
+          <li class="stat"><span class="stat__num"><span class="js-count" data-to="1998" data-from="1950">1998</span></span><span class="stat__label">Rodrigo Biazon no tatame desde</span></li>
+          <li class="stat"><span class="stat__num"><span class="js-count" data-to="4">4</span></span><span class="stat__label">modalidades de luta</span></li>
+          <li class="stat"><span class="stat__num"><span class="js-count" data-to="5" data-decimals="1">5,0</span><small>★</small></span><span class="stat__label">nota no Google (4 avaliações)</span></li>
+          <li class="stat"><span class="stat__num"><span class="js-count" data-to="3">3</span><small>º</small></span><span class="stat__label">grau faixa preta de jiu-jitsu</span></li>
         </ul>
       </div>
     </section>
 
-    <!-- HORÁRIOS -->
-    <section class="section" id="horarios" aria-labelledby="hor-title">
-      <div class="container split split--top">
-        <div class="reveal">
-          <p class="kicker">Horários</p>
-          <h2 id="hor-title" class="title">Horário de funcionamento</h2>
-          <p class="status js-status" aria-live="polite"></p>
-          <table class="hours">
-            <caption class="sr-only">Horário de funcionamento da Strike Thai Itaí</caption>
-            <tbody>
-              <tr data-days="1,2,3,4,5"><th scope="row">Segunda a sexta</th><td>7h às 21h30</td></tr>
-              <tr data-days="6"><th scope="row">Sábado</th><td>13h às 15h</td></tr>
-              <tr data-days="0"><th scope="row">Domingo</th><td>Fechado</td></tr>
-            </tbody>
-          </table>
-          <p class="note">Horário informado no Google. Confirme pelo WhatsApp antes de ir.</p>
+    <!-- MODALIDADES -->
+    <section class="section" id="modalidades" aria-labelledby="mod-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">Escola de artes marciais e esportes de combate</p>
+          <h2 id="mod-title" class="title">Escolha sua <em>luta</em></h2>
+          <p class="section__sub">Toque no card para virar e ver turmas e horários.</p>
+        </header>
+        <ul class="flips">
+          <li class="flip reveal">
+            <button class="flip__btn" type="button" aria-pressed="false">
+              <span class="flip__inner">
+                <span class="flip__face flip__face--front">
+                  <span class="flip__flag">🇧🇷</span>
+                  <svg class="flip__icon" aria-hidden="true"><use href="#i-gi"/></svg>
+                  <span class="flip__name">Jiu-jitsu</span>
+                  <span class="flip__ages">Kids · Infanto/juvenil · Adulto</span>
+                  <span class="flip__hint">Ver turmas ↻</span>
+                </span>
+                <span class="flip__face flip__face--back">
+                  <span class="flip__back-title">Seg, qua e sex</span>
+                  <span class="flip__row"><b>12h–13h</b> A partir de 12 anos</span>
+                  <span class="flip__row"><b>18h–19h</b> Kids, 4 a 9 anos</span>
+                  <span class="flip__row"><b>19h–20h</b> Infantil, 10 a 16 anos</span>
+                  <span class="flip__row"><b>20h–21h</b> Juvenil e adulto, 17+</span>
+                </span>
+              </span>
+            </button>
+          </li>
+          <li class="flip reveal">
+            <button class="flip__btn" type="button" aria-pressed="false">
+              <span class="flip__inner">
+                <span class="flip__face flip__face--front">
+                  <span class="flip__flag">🇹🇭</span>
+                  <svg class="flip__icon" aria-hidden="true"><use href="#i-shorts"/></svg>
+                  <span class="flip__name">Muay thai</span>
+                  <span class="flip__ages">Kids · Infanto/juvenil · Feminina · Adulto</span>
+                  <span class="flip__hint">Ver turmas ↻</span>
+                </span>
+                <span class="flip__face flip__face--back">
+                  <span class="flip__back-title">Ter e qui · Sáb</span>
+                  <span class="flip__row"><b>7h–8h</b> Adulto, ter e qui</span>
+                  <span class="flip__row"><b>18h–19h</b> Kids, ter e qui</span>
+                  <span class="flip__row"><b>19h–20h</b> Feminino, ter e qui</span>
+                  <span class="flip__row"><b>20h–21h</b> Misto, ter e qui</span>
+                  <span class="flip__row"><b>13h–15h</b> Adulto e kids, sáb</span>
+                </span>
+              </span>
+            </button>
+          </li>
+          <li class="flip reveal">
+            <button class="flip__btn" type="button" aria-pressed="false">
+              <span class="flip__inner">
+                <span class="flip__face flip__face--front">
+                  <span class="flip__flag">🇬🇧</span>
+                  <svg class="flip__icon" aria-hidden="true"><use href="#i-glove"/></svg>
+                  <span class="flip__name">Boxe</span>
+                  <span class="flip__ages">Infanto/juvenil · Adulto</span>
+                  <span class="flip__hint">Ver turmas ↻</span>
+                </span>
+                <span class="flip__face flip__face--back">
+                  <span class="flip__back-title">Ter e qui</span>
+                  <span class="flip__row"><b>12h–13h</b> A partir de 12 anos</span>
+                  <span class="flip__row flip__row--muted">Técnica, condicionamento e disciplina.</span>
+                </span>
+              </span>
+            </button>
+          </li>
+          <li class="flip reveal">
+            <button class="flip__btn" type="button" aria-pressed="false">
+              <span class="flip__inner">
+                <span class="flip__face flip__face--front">
+                  <span class="flip__flag">🇺🇸</span>
+                  <svg class="flip__icon" aria-hidden="true"><use href="#i-fist"/></svg>
+                  <span class="flip__name">MMA</span>
+                  <span class="flip__ages">Adulto</span>
+                  <span class="flip__hint">Ver turmas ↻</span>
+                </span>
+                <span class="flip__face flip__face--back">
+                  <span class="flip__back-title">Treinos de combate</span>
+                  <span class="flip__row"><b>21h–21h30</b> Combate, seg, qua e sex</span>
+                  <span class="flip__row"><b>21h–21h30</b> Sparring, ter e qui</span>
+                  <span class="flip__row flip__row--muted">Confirme sua turma no WhatsApp.</span>
+                </span>
+              </span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="perks reveal">
+          <h3 class="perks__title">Além do tatame</h3>
+          <ul class="perks__list">
+            <li>Treinos do iniciante ao avançado</li>
+            <li>Avaliação física</li>
+            <li>Condicionamento físico</li>
+            <li>Protocolos de treino personalizados</li>
+            <li>Consultoria de alta performance</li>
+          </ul>
         </div>
-        <div class="todo-box reveal">
-          <span class="todo-tag">Opcional: preencher</span>
-          <h3>Grade de aulas</h3>
-          <p>Espaço para a grade de aulas de muay thai (dias, horários e turmas). Preencher com a academia.</p>
-          <a class="btn btn--wa js-wa" href="https://wa.me/5514997113372" target="_blank" rel="noopener">
+      </div>
+    </section>
+
+    <!-- GRADE DE AULAS -->
+    <section class="section section--grid" id="grade" aria-labelledby="grade-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">Grade de aulas</p>
+          <h2 id="grade-title" class="title">Seu horário <em>de treino</em></h2>
+          <p class="status js-status" aria-live="polite"></p>
+        </header>
+
+        <div class="schedule reveal">
+          <div class="schedule__tabs" role="tablist" aria-label="Dias da semana">
+            <button role="tab" id="tab-sqs" aria-controls="panel-sqs" aria-selected="true" data-days="1,3,5,0">Seg · Qua · Sex</button>
+            <button role="tab" id="tab-tq" aria-controls="panel-tq" aria-selected="false" data-days="2,4" tabindex="-1">Ter · Qui</button>
+            <button role="tab" id="tab-sab" aria-controls="panel-sab" aria-selected="false" data-days="6" tabindex="-1">Sábado</button>
+          </div>
+          <div class="schedule__filters" role="group" aria-label="Filtrar por modalidade">
+            <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">Todas</button>
+            <button type="button" class="chip" data-filter="jiu" aria-pressed="false">Jiu-jitsu</button>
+            <button type="button" class="chip" data-filter="muay" aria-pressed="false">Muay thai</button>
+            <button type="button" class="chip" data-filter="boxe" aria-pressed="false">Boxe</button>
+            <button type="button" class="chip" data-filter="kids" aria-pressed="false">Kids</button>
+            <button type="button" class="chip" data-filter="fem" aria-pressed="false">Feminino</button>
+            <button type="button" class="chip" data-filter="combate" aria-pressed="false">Combate</button>
+          </div>
+
+          <div class="schedule__panels">
+            <ol class="panel" role="tabpanel" id="panel-sqs" aria-labelledby="tab-sqs" data-days="1,3,5">
+              <li class="class" data-tags="jiu" data-start="720" data-end="780"><span class="class__time">12h–13h</span><span class="class__name">Jiu-jitsu</span><span class="class__who">Feminino e masculino · a partir dos 12 anos</span></li>
+              <li class="class" data-tags="jiu kids" data-start="1080" data-end="1140"><span class="class__time">18h–19h</span><span class="class__name">Jiu-jitsu Kids</span><span class="class__who">Feminino e masculino · 4 anos completos até 9 anos e 11 meses</span></li>
+              <li class="class" data-tags="jiu kids" data-start="1140" data-end="1200"><span class="class__time">19h–20h</span><span class="class__name">Jiu-jitsu Infantil e Infanto</span><span class="class__who">Feminino e masculino · 10 anos completos até 16 anos e 11 meses</span></li>
+              <li class="class" data-tags="jiu" data-start="1200" data-end="1260"><span class="class__time">20h–21h</span><span class="class__name">Jiu-jitsu Juvenil e Adulto</span><span class="class__who">Feminino e masculino · a partir dos 17 anos</span></li>
+              <li class="class" data-tags="combate" data-start="1260" data-end="1290"><span class="class__time">21h–21h30</span><span class="class__name">Combate</span><span class="class__who">Treino de combate</span></li>
+            </ol>
+            <ol class="panel" role="tabpanel" id="panel-tq" aria-labelledby="tab-tq" data-days="2,4" hidden>
+              <li class="class" data-tags="muay" data-start="420" data-end="480"><span class="class__time">7h–8h</span><span class="class__name">Muay thai</span><span class="class__who">Feminino e masculino adulto · a partir dos 12 anos</span></li>
+              <li class="class" data-tags="boxe" data-start="720" data-end="780"><span class="class__time">12h–13h</span><span class="class__name">Boxe</span><span class="class__who">Feminino e masculino adulto · a partir dos 12 anos</span></li>
+              <li class="class" data-tags="muay kids" data-start="1080" data-end="1140"><span class="class__time">18h–19h</span><span class="class__name">Muay thai Kids</span><span class="class__who">Feminino e masculino · 4 anos completos até 11 anos e 11 meses</span></li>
+              <li class="class" data-tags="muay fem" data-start="1140" data-end="1200"><span class="class__time">19h–20h</span><span class="class__name">Muay thai Feminino</span><span class="class__who">A partir dos 12 anos</span></li>
+              <li class="class" data-tags="muay fem" data-start="1200" data-end="1260"><span class="class__time">20h–21h</span><span class="class__name">Muay thai Masculino e Feminino</span><span class="class__who">A partir dos 12 anos</span></li>
+              <li class="class" data-tags="combate" data-start="1260" data-end="1290"><span class="class__time">21h–21h30</span><span class="class__name">Sparring</span><span class="class__who">Treino de combate</span></li>
+            </ol>
+            <ol class="panel" role="tabpanel" id="panel-sab" aria-labelledby="tab-sab" data-days="6" hidden>
+              <li class="class" data-tags="muay" data-start="780" data-end="840"><span class="class__time">13h–14h</span><span class="class__name">Muay thai</span><span class="class__who">Feminino e masculino · a partir dos 12 anos</span></li>
+              <li class="class" data-tags="muay kids" data-start="840" data-end="900"><span class="class__time">14h–15h</span><span class="class__name">Muay thai Kids</span><span class="class__who">Feminino e masculino · 4 anos completos até 11 anos e 11 meses</span></li>
+            </ol>
+            <p class="schedule__empty js-empty" hidden>Nenhuma turma desse tipo neste dia. Troque o dia ou o filtro.</p>
+          </div>
+          <a class="btn btn--yellow schedule__cta js-wa" data-msg="aula" href="https://wa.me/5514997113372" target="_blank" rel="noopener">
             <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-            Perguntar horários das aulas
+            Agendar aula experimental grátis
           </a>
         </div>
       </div>
     </section>
 
     <!-- PROFESSOR -->
-    <section class="section section--alt" id="professor" aria-labelledby="prof-title">
-      <div class="container split">
-        <figure class="photo photo--portrait reveal">
-          <!-- TROCAR: foto do professor (WebP + loading="lazy" + alt com o nome) -->
-          <div class="ph" role="img" aria-label="Espaço reservado para foto do professor">
-            <span>Trocar pela foto<br><small>do professor</small></span>
+    <section class="section" id="professor" aria-labelledby="prof-title">
+      <div class="container prof">
+        <div class="prof__card-wrap reveal">
+          <div class="prof__card js-tilt">
+            <img src="assets/img/rodrigo-bandeira.webp" alt="Professor Rodrigo Biazon de kimono, com a bandeira de Itaí ao fundo" width="900" height="1200" loading="lazy">
+            <span class="prof__glare" aria-hidden="true"></span>
+            <img class="prof__seal" src="assets/img/selo-rb.webp" alt="" width="600" height="623" loading="lazy">
+            <span class="prof__badge">Desde 1998</span>
           </div>
-        </figure>
-        <div class="reveal">
-          <p class="kicker">Professor</p>
-          <h2 id="prof-title" class="title">Quem conduz o treino</h2>
-          <p class="todo-line"><span class="todo-tag">Nome a confirmar: Rodrigo Biazon?</span></p>
-          <p class="placeholder-text">Apresentação curta do professor: trajetória no muay thai e como conduz as aulas. Texto a ser enviado pela academia.</p>
         </div>
+        <div class="prof__text reveal">
+          <p class="kicker">Professor</p>
+          <h2 id="prof-title" class="title">Rodrigo <em>Biazon</em></h2>
+          <p class="prof__lead">Professor da escola Strike Thai Itaí e educador físico. Comanda os treinos com a mesma regra que está na parede do tatame: disciplina, respeito e evolução.</p>
+          <ul class="creds">
+            <li><b>Faixa preta 3º grau</b> de jiu-jitsu · CBJJP/IPJJF</li>
+            <li><b>Grau preto</b> de muay thai · CBMT/BT</li>
+            <li><b>Educador físico</b> · CREF 213661-G/SP</li>
+            <li><b>Consultoria esportiva</b> e treinamento personalizado</li>
+          </ul>
+          <div class="prof__links">
+            <a class="btn btn--ghost" href="https://www.instagram.com/rodrigobiazonbjj/" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg> @rodrigobiazonbjj
+            </a>
+            <a class="btn btn--ghost" href="https://www.youtube.com/@rodrigobiazonbjj" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-yt"/></svg> YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA 3D -->
+    <section class="gallery" id="galeria" aria-labelledby="gal-title">
+      <div class="gallery__sticky">
+        <header class="gallery__head container">
+          <div>
+            <p class="kicker">Mini galeria</p>
+            <h2 id="gal-title" class="title">Por dentro <em>do tatame</em></h2>
+          </div>
+          <p class="gallery__count" aria-hidden="true"><span class="js-gal-index">01</span><small>/ <span class="js-gal-total">10</span></small></p>
+        </header>
+        <div class="gallery__stage">
+          <ul class="ring js-ring">
+            <li class="ring__item"><button type="button" class="ring__btn" data-index="0"><img src="assets/img/g-estrutura.webp" alt="Tatame e estrutura da escola Strike Thai Itaí" width="520" height="175" loading="lazy"></button></li>
+            <li class="ring__item"><button type="button" class="ring__btn" data-index="1"><img src="assets/img/g-graduacao.webp" alt="Alunos no dia de graduação da escola" width="590" height="255" loading="lazy"></button></li>
+            <li class="ring__item"><button type="button" class="ring__btn" data-index="2"><img src="assets/img/g-condicionamento.webp" alt="Aluno em treino de condicionamento físico no tatame" width="640" height="760" loading="lazy"></button></li>
+            <li class="ring__item"><button type="button" class="ring__btn" data-index="3"><img src="assets/img/g-boxe.webp" alt="Aula de boxe com aparador de socos" width="640" height="470" loading="lazy"></button></li>
+            <li class="ring__item"><button type="button" class="ring__btn" data-index="4"><img src="assets/img/g-rodrigo-tatame.webp" alt="Professor Rodrigo Biazon de kimono azul no tatame" width="700" height="1556" loading="lazy"></button></li>
+            <li class="ring__item"><button type="button" class="ring__btn" data-index="5"><img src="assets/img/g-equipe-alliance.webp" alt="Equipe de jiu-jitsu reunida em graduação" width="900" height="614" loading="lazy"></button></li>
+            <li class="ring__item"><button type="button" class="ring__btn" data-index="6"><img src="assets/img/g-equipe-grande.webp" alt="Grande equipe de jiu-jitsu de kimono" width="1000" height="647" loading="lazy"></button></li>
+            <li class="ring__item"><button type="button" class="ring__btn" data-index="7"><img src="assets/img/g-medalhas.webp" alt="Troféus e medalhas conquistados" width="700" height="982" loading="lazy"></button></li>
+            <li class="ring__item"><button type="button" class="ring__btn" data-index="8"><img src="assets/img/g-certificados.webp" alt="Parede de certificados e diplomas do professor" width="700" height="1478" loading="lazy"></button></li>
+            <li class="ring__item"><button type="button" class="ring__btn" data-index="9"><img src="assets/img/g-trofeus.webp" alt="Prateleira de troféus e medalhas" width="700" height="1556" loading="lazy"></button></li>
+          </ul>
+        </div>
+        <p class="gallery__caption js-gal-caption" aria-live="polite">Tatame e estrutura da escola Strike Thai Itaí</p>
+        <div class="gallery__nav">
+          <button type="button" class="gallery__arrow js-gal-prev" aria-label="Foto anterior">←</button>
+          <span class="gallery__hint">Role a página ou toque na foto</span>
+          <button type="button" class="gallery__arrow js-gal-next" aria-label="Próxima foto">→</button>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="lightbox js-lightbox" aria-label="Foto ampliada">
+      <img class="lightbox__img js-lb-img" src="" alt="">
+      <p class="lightbox__caption js-lb-caption"></p>
+      <button type="button" class="lightbox__close js-lb-close" aria-label="Fechar">✕</button>
+      <button type="button" class="lightbox__arrow lightbox__arrow--prev js-lb-prev" aria-label="Foto anterior">←</button>
+      <button type="button" class="lightbox__arrow lightbox__arrow--next js-lb-next" aria-label="Próxima foto">→</button>
+    </dialog>
+
+    <!-- REGRAS DO TATAME -->
+    <section class="section section--rules" id="regras" aria-labelledby="rules-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">Antes de entrar</p>
+          <h2 id="rules-title" class="title">Regras <em>do tatame</em></h2>
+        </header>
+        <ol class="rules">
+          <li class="rule reveal">Seja pontual</li>
+          <li class="rule reveal">Não entre no tatame sem pedir permissão ao professor</li>
+          <li class="rule reveal">Não saia do tatame descalço</li>
+          <li class="rule reveal">Cumprimente seu professor e companheiros de treino</li>
+          <li class="rule reveal">Mantenha seu kimono limpo e sem rasgos</li>
+          <li class="rule reveal">Não converse durante a aula</li>
+          <li class="rule reveal">Não reclame do cansaço, isso só piora</li>
+          <li class="rule reveal">Abra sua mente para aprender</li>
+          <li class="rule reveal">Treine suas deficiências</li>
+          <li class="rule reveal">Não resista ao golpe por ego ou vaidade</li>
+          <li class="rule reveal">Se perdeu, tente novamente</li>
+          <li class="rule reveal">Se ganhou, respeite</li>
+        </ol>
+        <p class="oss reveal">Oss...</p>
       </div>
     </section>
 
@@ -237,11 +425,11 @@
     <section class="section" id="depoimento" aria-labelledby="dep-title">
       <div class="container">
         <h2 id="dep-title" class="sr-only">Depoimento</h2>
-        <figure class="quote reveal">
+        <figure class="quote js-tilt">
           <div class="quote__badge">
             <svg class="icon" aria-hidden="true"><use href="#i-google"/></svg>
             <span>Google <strong>5,0</strong></span>
-            <span class="stars" aria-label="5 de 5 estrelas">★★★★★</span>
+            <span class="quote__stars" aria-label="5 de 5 estrelas">★★★★★</span>
           </div>
           <blockquote>
             <p>“Professores maravilhosos, além das artes marciais passam para seus alunos disciplina, respeito, amor, dedicação, humildade e companheirismo.”</p>
@@ -252,47 +440,54 @@
       </div>
     </section>
 
+    <!-- PARCEIROS -->
+    <section class="section section--partners" aria-labelledby="par-title">
+      <div class="container">
+        <header class="section__head section__head--center reveal">
+          <p class="kicker">Quem apoia o esporte</p>
+          <h2 id="par-title" class="title title--sm">Nossos <em>parceiros</em></h2>
+        </header>
+        <ul class="partners">
+          <li class="partner js-tilt"><img src="assets/img/parceiro-posto-imperial.webp" alt="Auto Posto Imperial" width="600" height="267" loading="lazy"></li>
+          <li class="partner partner--dark js-tilt"><img src="assets/img/parceiro-igo.webp" alt="iGO Mobilidade" width="147" height="147" loading="lazy"></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- COMO CHEGAR -->
-    <section class="section section--alt" id="como-chegar" aria-labelledby="map-title">
-      <div class="container split split--top">
+    <section class="section" id="como-chegar" aria-labelledby="map-title">
+      <div class="container where">
         <div class="reveal">
           <p class="kicker">Como chegar</p>
-          <h2 id="map-title" class="title">No centro de Itaí</h2>
-          <address class="addr">
-            R. Salvador de Freitas, 959<br>
-            Centro, Itaí, SP<br>
-            CEP 18730-027
-          </address>
-          <p class="addr-hours">Seg a sex 7h às 21h30 · Sáb 13h às 15h · Dom fechado</p>
+          <h2 id="map-title" class="title">No centro <em>de Itaí</em></h2>
+          <address class="addr">R. Salvador de Freitas, 959<br>Centro, Itaí, SP · CEP 18730-027</address>
+          <dl class="hours">
+            <div><dt>Segunda a sexta</dt><dd>7h às 21h30</dd></div>
+            <div><dt>Sábado</dt><dd>13h às 15h</dd></div>
+            <div><dt>Domingo</dt><dd>Fechado</dd></div>
+          </dl>
           <div class="actions">
-            <a class="btn btn--red" href="https://www.google.com/maps/dir/?api=1&amp;destination=-23.41684,-49.0912028" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>
-              Abrir rota
+            <a class="btn btn--yellow" href="https://www.google.com/maps/dir/?api=1&amp;destination=-23.41684,-49.0912028" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-route"/></svg> Abrir rota
             </a>
-            <a class="btn btn--wa js-wa" href="https://wa.me/5514997113372" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-              WhatsApp
+            <a class="btn btn--ghost js-wa" href="https://wa.me/5514997113372" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp
             </a>
           </div>
         </div>
         <div class="map reveal">
-          <iframe
-            title="Mapa: Strike Thai Itaí, R. Salvador de Freitas, 959, Centro, Itaí, SP"
-            src="https://maps.google.com/maps?q=-23.41684,-49.0912028&amp;z=16&amp;hl=pt-BR&amp;output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <iframe title="Mapa: Strike Thai Itaí, R. Salvador de Freitas, 959, Centro, Itaí, SP" src="https://maps.google.com/maps?q=-23.41684,-49.0912028&amp;z=16&amp;hl=pt-BR&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
     </section>
 
     <!-- CTA FINAL -->
-    <section class="cta" aria-labelledby="cta-title">
-      <div class="container cta__inner reveal">
-        <h2 id="cta-title" class="title">Quer conhecer?</h2>
-        <p>Chame no WhatsApp e combine sua primeira aula.</p>
-        <a class="btn btn--wa btn--lg js-wa" href="https://wa.me/5514997113372" target="_blank" rel="noopener">
-          <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
-          Chamar no WhatsApp
+    <section class="final" aria-labelledby="final-title">
+      <div class="container final__inner">
+        <h2 id="final-title" class="final__title"><span>Faça uma aula</span> <span>experimental</span> <span class="final__free">grátis!</span></h2>
+        <p class="final__sub">Venha conhecer nossa estrutura e fazer parte dessa família.</p>
+        <a class="btn btn--black btn--lg js-wa" data-msg="aula" href="https://wa.me/5514997113372" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Quero minha aula grátis
         </a>
       </div>
     </section>
@@ -301,43 +496,47 @@
   <footer class="footer">
     <div class="container footer__grid">
       <div>
-        <p class="brand brand--footer"><span class="brand__mark" aria-hidden="true">S</span><span class="brand__name">Strike Thai <span>Itaí</span></span></p>
-        <p class="muted">Academia de artes marciais em Itaí, SP.</p>
+        <a class="brand brand--footer" href="#topo" aria-label="Strike Thai Itaí, voltar ao topo">
+          <img src="assets/img/selo-rb.webp" alt="" width="56" height="56" class="brand__seal" loading="lazy">
+          <img src="assets/img/logo-strike-thai.webp" alt="" width="150" height="58" class="brand__word" loading="lazy">
+        </a>
+        <p class="muted">Escola de artes marciais e esportes de combate em Itaí, SP.</p>
       </div>
       <div>
         <h2 class="footer__title">Contato</h2>
         <ul class="footer__list">
-          <li><a class="js-wa" href="https://wa.me/5514997113372" target="_blank" rel="noopener">WhatsApp (14) 99711-3372</a></li>
-          <li data-instagram hidden><a class="js-instagram" href="#" target="_blank" rel="noopener">Instagram @rodrigobiazonbjj</a></li>
-          <li>R. Salvador de Freitas, 959, Centro, Itaí, SP</li>
+          <li>Rodrigo Biazon · <a class="js-wa" href="https://wa.me/5514997113372" target="_blank" rel="noopener">(14) 99711-3372</a></li>
+          <li>Aline Ribeiro · <a href="https://wa.me/5514997555770" target="_blank" rel="noopener">(14) 99755-5770</a></li>
+          <li><a href="mailto:digo.jj@hotmail.com">digo.jj@hotmail.com</a></li>
+          <li><a href="https://www.instagram.com/rodrigobiazonbjj/" target="_blank" rel="noopener">Instagram @rodrigobiazonbjj</a></li>
         </ul>
       </div>
       <div>
-        <h2 class="footer__title">Horário</h2>
+        <h2 class="footer__title">Endereço e horário</h2>
         <ul class="footer__list">
+          <li>R. Salvador de Freitas, 959, Centro, Itaí, SP</li>
           <li>Seg a sex: 7h às 21h30</li>
-          <li>Sáb: 13h às 15h</li>
-          <li>Dom: fechado</li>
+          <li>Sáb: 13h às 15h · Dom: fechado</li>
         </ul>
       </div>
     </div>
-    <p class="container footer__copy">© <span class="js-year">2026</span> Strike Thai Itaí</p>
+    <p class="container footer__copy">© <span class="js-year">2026</span> Strike Thai Itaí · Rodrigo Biazon</p>
   </footer>
 
-  <!-- Botão fixo de WhatsApp -->
   <a class="wa-float js-wa" href="https://wa.me/5514997113372" target="_blank" rel="noopener" aria-label="Chamar a Strike Thai Itaí no WhatsApp">
     <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
   </a>
 
-  <!-- Ícones -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.44.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29Z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.150l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.44.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29Z"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></symbol>
     <symbol id="i-route" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m3 11 18-8-8 18-2-8-8-2Z"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0-15v5l3 3"/></symbol>
-    <symbol id="i-glove" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M7 10V7a4 4 0 0 1 4-4h3a5 5 0 0 1 5 5v5a5 5 0 0 1-3 4.6V21H8v-3.5A5 5 0 0 1 4 13v-1a2 2 0 0 1 3-2Zm0 0v3m4-3h5"/></symbol>
-    <symbol id="i-start" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 21V4m0 0h11l-2 4 2 4H5"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm5 5.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM17.5 6.5h.01"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15V9l5.6 3-5.6 3Z"/></symbol>
+    <symbol id="i-gi" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" d="M17 6h14l9 6 4 14-7 3-2-9v22H13V20l-2 9-7-3 4-14 9-6Zm0 0 7 12 7-12M13 30h22M24 18v24"/></symbol>
+    <symbol id="i-shorts" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" d="M9 8h30l3 32H28l-4-16-4 16H6L9 8Zm0 6h30M14 22l-2 8m22-8 2 8"/></symbol>
+    <symbol id="i-glove" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" d="M14 20v-6a10 10 0 0 1 10-10h4a12 12 0 0 1 12 12v10a12 12 0 0 1-7 11v5H17v-5a12 12 0 0 1-9-11v-2a5 5 0 0 1 6-4Zm0 0v7m8-7h12"/></symbol>
+    <symbol id="i-fist" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" d="M12 18a4 4 0 0 1 8 0v-2a4 4 0 0 1 8 0v1a4 4 0 0 1 8 0v13a12 12 0 0 1-12 12h-2A12 12 0 0 1 10 30v-5a4 4 0 0 1 2-3.5V18Zm0 4h10a4 4 0 0 1 0 8h-4"/></symbol>
     <symbol id="i-google" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8Z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.6H2.2v2.8A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.2a11 11 0 0 0 0 9.8l3.6-2.8Z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.6l3.1-3.1A11 11 0 0 0 2.2 7.1l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4Z"/></symbol>
   </svg>
 
