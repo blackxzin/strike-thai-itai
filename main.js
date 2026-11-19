@@ -41,6 +41,7 @@ function runLoader() {
   if (reduceMotion || seen) { done(); return; }
   const count = $('.js-loader-count');
   const start = performance.now();
+  window.setTimeout(done, LOADER_MAX_MS + 400); // garante a saída mesmo se a aba estiver em segundo plano
   const tick = (now) => {
     const p = clamp((now - start) / LOADER_MAX_MS, 0, 1);
     if (count) count.textContent = String(Math.round(p * 100));
