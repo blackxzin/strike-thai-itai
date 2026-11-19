@@ -391,7 +391,9 @@ button { font: inherit; color: inherit; }
    3D gira por toque (deslizar ou setas). */
 @media (prefers-reduced-motion: reduce) {
   .js .loader { display: none; }
-  .tape__track, .wa-float::before, .class.is-live::after { animation: none; }
+  .wa-float::before, .class.is-live::after { animation: none; }
+  .tape__track { animation-duration: 45s; }
+  .tape--b .tape__track { animation-duration: 55s; }
   .coin__spin { animation-duration: 28s; }
   .js .reveal { transform: none; transition: opacity .6s ease; }
   .js .panel.is-entering { animation: panel-fade .35s ease; }
