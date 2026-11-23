@@ -310,6 +310,7 @@ button { font: inherit; color: inherit; }
 .lightbox__arrow { bottom: .5rem; }
 .lightbox__arrow--prev { left: .6rem; }
 .lightbox__arrow--next { right: .6rem; }
+.lightbox__arrow[hidden] { display: none; }
 
 /* ---------- Regras ---------- */
 .section--rules { background: var(--y); color: var(--ink); position: relative; overflow: hidden; }
@@ -383,6 +384,107 @@ button { font: inherit; color: inherit; }
 .wa-float::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--wa); opacity: 0; animation: wa-pulse 2.6s var(--ease) infinite 1.5s; }
 @keyframes wa-pulse { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(1.55); opacity: 0; } }
 
+/* ---------- Trajetória ---------- */
+.trail { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--bg-2), var(--bg) 35%); }
+.trail::before { content: "1998—2026"; position: absolute; top: 1.5rem; right: -1rem; font: 400 clamp(5rem, 20vw, 15rem)/1 var(--font-display); color: transparent; -webkit-text-stroke: 1px rgba(255,225,26,.09); white-space: nowrap; pointer-events: none; }
+.trail > .container { position: relative; }
+.trail__top { display: grid; gap: 2.5rem; align-items: center; margin-bottom: 4rem; }
+@media (min-width: 900px) { .trail__top { grid-template-columns: auto 1fr; gap: 4.5rem; } }
+.trail__stats { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+@media (min-width: 560px) { .trail__stats { grid-template-columns: repeat(3, 1fr); } }
+
+.medal-wrap { perspective: 900px; justify-self: center; text-align: center; }
+.medal { --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%; position: relative; width: clamp(210px, 60vw, 270px); padding-top: 78px; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-origin: 50% 0; transition: transform .5s var(--ease); animation: medal-swing 6s ease-in-out infinite; }
+.medal__ribbon { position: absolute; top: 0; left: 50%; width: 120px; height: 112px; transform: translateX(-50%); background: repeating-linear-gradient(90deg, var(--ink) 0 20px, var(--y) 20px 40px); clip-path: polygon(0 0, 100% 0, 72% 100%, 28% 100%); }
+.medal__disc { position: relative; display: grid; place-items: center; align-content: center; gap: .2rem; aspect-ratio: 1; border-radius: 50%; color: var(--ink); text-align: center; background: radial-gradient(circle at 35% 28%, #fff7b3, var(--y) 36%, var(--y-deep) 72%, var(--y-dark)); box-shadow: inset 0 0 0 9px rgba(0,0,0,.14), inset 0 0 0 15px rgba(255,255,255,.28), 0 7px 0 var(--y-dark), 0 34px 55px -20px rgba(255,225,26,.5); transform: translateZ(30px); }
+.medal__disc strong { font: 400 clamp(2.7rem, 10vw, 3.5rem)/.9 var(--font-display); text-transform: uppercase; }
+.medal__k { font-weight: 800; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; }
+.medal__glare { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at var(--gx) var(--gy), rgba(255,255,255,.6), transparent 42%); mix-blend-mode: overlay; transform: translateZ(31px); pointer-events: none; }
+.medal__city { margin: 1.25rem 0 0; color: var(--muted); font-weight: 700; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; }
+@keyframes medal-swing { 0%, 100% { rotate: -3deg; } 50% { rotate: 3deg; } }
+
+.tl { --p: 0; position: relative; list-style: none; margin: 0 0 4rem; padding: 0 0 0 2.4rem; }
+.tl::before, .tl::after { content: ""; position: absolute; left: .6rem; top: .6rem; bottom: 2rem; width: 3px; border-radius: 3px; background: var(--line); }
+.tl::after { background: linear-gradient(var(--y), var(--y) 80%, var(--red)); transform-origin: top; transform: scaleY(var(--p)); }
+.tl__item { position: relative; padding-bottom: 2.5rem; }
+.tl__item::before { content: ""; position: absolute; z-index: 1; left: calc(.6rem + 1.5px - 9px - 2.4rem); top: .7rem; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--line); transition: background .4s, border-color .4s, box-shadow .4s; }
+.tl__item.is-visible::before { background: var(--y); border-color: var(--y); box-shadow: 0 0 0 6px rgba(255,225,26,.16); }
+.tl__year { display: block; margin-bottom: .4rem; font: 400 clamp(2.3rem, 1.7rem + 2.4vw, 3.5rem)/1 var(--font-display); color: var(--y); }
+.tl__title { margin-bottom: .45rem; font-weight: 800; font-size: 1.12rem; line-height: 1.25; letter-spacing: .02em; text-transform: uppercase; }
+.tl__body p { color: var(--muted); max-width: 58ch; }
+.tl__item--gold .tl__year { font-size: clamp(3.2rem, 2rem + 4.5vw, 5.5rem); text-shadow: var(--extrude); }
+.tl__item--gold .tl__title { color: var(--y); font-size: 1.35rem; }
+.tl__item--gold::before { width: 26px; height: 26px; left: calc(.6rem + 1.5px - 13px - 2.4rem); background: var(--y); border-color: var(--ink); box-shadow: 0 0 0 4px var(--y); }
+@media (min-width: 900px) {
+  .tl { padding-left: 0; }
+  .tl::before, .tl::after { left: 11rem; }
+  .tl__item { display: grid; grid-template-columns: 9rem 1fr; gap: 4rem; }
+  .tl__year { text-align: right; }
+  .tl__item::before { left: calc(11rem + 1.5px - 9px); }
+  .tl__item--gold::before { left: calc(11rem + 1.5px - 13px); }
+}
+
+.polaroid { --rx: 0deg; --ry: 0deg; position: relative; max-width: 540px; margin: 1.6rem 0 1.4rem; padding: .7rem .7rem 0; background: #f4f1e8; border-radius: 4px; box-shadow: 0 28px 44px -22px rgba(0,0,0,.95); transform: perspective(900px) rotate(-2deg) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s var(--ease); }
+.polaroid::before { content: ""; position: absolute; top: -13px; left: 50%; width: 120px; height: 28px; transform: translateX(-50%) rotate(3deg); background: rgba(255,225,26,.88); box-shadow: 0 2px 5px rgba(0,0,0,.35); }
+.polaroid__btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.polaroid img { width: 100%; height: auto; }
+.polaroid figcaption { padding: .8rem .5rem 1rem; font: 400 1.1rem/1.2 var(--font-brush); color: #1d1d1d; text-align: center; }
+.tl__quote { margin: 0; padding-left: 1rem; border-left: 3px solid var(--y); }
+.tl__quote p { color: var(--text); font-size: 1.05rem; font-style: italic; margin-bottom: .4rem; }
+.tl__quote footer { color: var(--y); font-weight: 800; font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; }
+
+.lineage { margin-bottom: 2.5rem; }
+.lineage__title { margin-bottom: 1rem; font: 400 1.7rem/1 var(--font-display); text-transform: uppercase; }
+.lineage__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.lineage__list li { flex: 1 1 190px; display: grid; gap: .15rem; padding: .8rem 1rem; border-radius: 10px; border-top: 4px solid var(--y); background: var(--surface); }
+.lineage__list b { font-weight: 800; }
+.lineage__list span { color: var(--muted); font-size: .85rem; }
+.lineage__list li:last-child { background: var(--y); color: var(--ink); border-top-color: var(--ink); }
+.lineage__list li:last-child span { color: var(--ink); }
+
+.cartel { border: 2px solid var(--y); border-radius: var(--radius); background: var(--bg-2); }
+.cartel__toggle { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; padding: 1.1rem 1.25rem; cursor: pointer; list-style: none; font: 400 1.6rem/1 var(--font-display); text-transform: uppercase; }
+.cartel__toggle::-webkit-details-marker { display: none; }
+.cartel__toggle small { font: 600 .85rem/1.3 var(--font-body); color: var(--muted); text-transform: none; }
+.cartel__toggle::after { content: "+"; display: grid; place-items: center; width: 40px; height: 40px; margin-left: auto; border-radius: 50%; background: var(--y); color: var(--ink); font: 800 1.4rem/1 var(--font-body); transition: transform .3s var(--ease); }
+.cartel[open] .cartel__toggle::after { transform: rotate(45deg); }
+.cartel__grid { columns: 300px 3; column-gap: 1.25rem; padding: .25rem 1.25rem 1.25rem; }
+.belt { --belt: #f2f2f2; --belt-ink: #111; --tip: #111; break-inside: avoid; margin-bottom: 1.25rem; }
+.belt--azul { --belt: #1d4fd1; --belt-ink: #fff; }
+.belt--roxa { --belt: #6b2fb0; --belt-ink: #fff; }
+.belt--marrom { --belt: #6e4022; --belt-ink: #fff; }
+.belt--preta { --belt: #151515; --belt-ink: #fff; --tip: var(--red); }
+.belt__bar { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .65rem 0 .65rem .9rem; border-radius: 6px; background: var(--belt); color: var(--belt-ink); font: 400 1.15rem/1 var(--font-display); text-transform: uppercase; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+.belt__bar::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 56px; background: var(--tip); box-shadow: inset 6px 0 0 #fff, inset -6px 0 0 #fff; }
+.belt__bar small { margin-right: 66px; font: 700 .7rem/1 var(--font-body); letter-spacing: .1em; }
+.belt__list { list-style: none; margin: .4rem 0 0; padding: 0; }
+.belt__list li { display: flex; align-items: flex-start; gap: .75rem; padding: .6rem .15rem; border-bottom: 1px solid var(--line); }
+.belt__event { display: grid; font-weight: 700; line-height: 1.3; }
+.belt__event small { color: var(--muted); font-weight: 400; font-size: .82rem; }
+.place { flex: none; min-width: 3rem; padding: .3rem .45rem; border-radius: 6px; font: 400 .95rem/1.1 var(--font-display); text-align: center; text-transform: uppercase; }
+.place--p1 { background: var(--y); color: var(--ink); }
+.place--p2 { background: #c9ccd1; color: var(--ink); }
+.place--p3 { background: #b8743a; color: #fff; }
+
+/* ---------- Itaí no pódio (mural de eventos) ---------- */
+.podium { background: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(227,36,43,.14), transparent 70%), var(--bg); }
+.snaps { list-style: none; display: flex; gap: 1.1rem; margin: 0 calc(var(--gutter) * -1); padding: 1.25rem var(--gutter) 2rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+.snaps::-webkit-scrollbar { display: none; }
+.snap { --rot: -1.6deg; flex: 0 0 min(80%, 340px); scroll-snap-align: center; }
+.snap:nth-child(even) { --rot: 1.4deg; }
+.snap:nth-child(3n) { --rot: -.6deg; }
+.snap__btn { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3.4; padding: .55rem .55rem 2.5rem; border: 0; border-radius: 4px; background: #f4f1e8; cursor: zoom-in; box-shadow: 0 22px 36px -20px rgba(0,0,0,.95); transform: rotate(var(--rot)); transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.snap__btn img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.snap__label { position: absolute; left: .5rem; right: .5rem; bottom: .65rem; font: 400 1.05rem/1 var(--font-brush); color: #1b1b1b; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (hover: hover) { .snap__btn:hover { transform: rotate(0deg) translateY(-8px) scale(1.03); box-shadow: 0 36px 50px -22px rgba(0,0,0,1), 0 0 0 3px var(--y); } }
+@media (min-width: 900px) {
+  .snaps { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; grid-auto-flow: dense; gap: 1.4rem; margin: 0; padding: 1rem 0 0; overflow: visible; }
+  .snap__btn { aspect-ratio: auto; height: 100%; }
+  .snap:first-child { grid-column: span 2; grid-row: span 2; }
+  .snap--tall { grid-row: span 2; }
+  .snap--wide, .snap:nth-child(6), .snap:nth-child(10) { grid-column: span 2; }
+}
+
 /* ---------- Entrada ao rolar ---------- */
 .js .reveal { opacity: 0; transform: perspective(900px) translateY(40px) rotateX(18deg); transform-origin: 50% 100%; transition: opacity .7s var(--ease), transform .9s var(--ease); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
@@ -403,5 +505,7 @@ button { font: inherit; color: inherit; }
   .gallery__sticky { position: static; height: auto; min-height: 0; padding: var(--space-section) 0 2rem; }
   .gallery__stage { flex: none; height: clamp(300px, 72vw, 460px); max-height: none; touch-action: pan-y; }
   .ring { transition: transform .8s var(--ease); }
+  .medal { animation: none; }
+  .tl { --p: 1; }
 }
 @keyframes panel-fade { from { opacity: 0; } to { opacity: 1; } }

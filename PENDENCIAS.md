@@ -10,10 +10,13 @@
 - Mini galeria 3D com 10 fotos (zip do cliente + Instagram)
 
 ## Confirmar com o cliente
-- [ ] "Rodrigo Biazon no tatame desde 1998": o 1998 do selo RB é o ano em que ele começou? (aparece nos números da página)
+- [x] 1998 confirmado pelo histórico de atleta (início no jiu-jitsu em 10/12/1998)
+- [ ] Histórico diz "professor responsável pela Strike Thai desde 2006" e a mensagem diz que chegou a Itaí em 2009: a linha do tempo mostra os dois. Está certo?
+- [ ] Pode citar o psicólogo Lucas Carpanezi Ruiz no projeto Lutando pela Vida (2017)?
 - [ ] Pode mostrar o telefone e o nome da Aline Ribeiro e o e-mail digo.jj@hotmail.com no rodapé?
 - [ ] MMA: tem turma própria ou é o "Combate"/"Sparring" das 21h? (hoje o card do MMA mostra esses dois treinos)
-- [ ] Fotos com crianças e adolescentes (graduação e boxe): os responsáveis autorizam aparecer no site?
+- [ ] Fotos com crianças e adolescentes (graduação, boxe e eventos do mural "Itaí no pódio"): os responsáveis autorizam aparecer no site?
+- [ ] Fotos dos eventos chegaram como print de celular (720 px). Se tiver os originais, mandar como "Documento" no WhatsApp
 - [ ] Fotos em maior resolução da estrutura e dos treinos (as do Instagram vieram em 640 px)
 - [ ] Domínio próprio (opcional), ex.: strikethaiitai.com.br
 
@@ -21,6 +24,8 @@
 | Item | Arquivo |
 |---|---|
 | Fotos da galeria | `assets/img/g-*.webp` e a lista `.ring` no `index.html` |
+| Fotos dos eventos | `assets/img/ev-*.webp` e a lista `.snaps` (seção `#podio`) no `index.html` |
+| Linha do tempo e cartel | seção `#trajetoria` do `index.html` |
 | Grade de aulas | seção `#grade` do `index.html` (cada aula tem `data-start`/`data-end` em minutos) |
 | Mensagens do WhatsApp | `SITE_CONFIG.MESSAGES` no `main.js` |
 | Horário de funcionamento | `OPENING_HOURS` no `main.js` e seção `#como-chegar` |

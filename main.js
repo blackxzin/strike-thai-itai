@@ -249,7 +249,7 @@ function setupSchedule() {
 }
 
 /* ---------- Galeria 3D ---------- */
-function setupGallery() {
+function setupGallery(openLightbox) {
   const section = $('#galeria');
   const ring = $('.js-ring');
   if (!section || !ring) return null;
@@ -300,7 +300,8 @@ function setupGallery() {
   $('.js-gal-next').addEventListener('click', () => go(1));
   setActive(0);
 
-  setupLightbox(items, setActive);
+  const photos = items.map((item) => $('img', item));
+  items.forEach((item, i) => $('.ring__btn', item).addEventListener('click', () => openLightbox(photos, i, setActive)));
   if (reduceMotion) {
     const hint = $('.gallery__hint');
     if (hint) hint.textContent = 'Deslize ou use as setas';
@@ -354,28 +355,68 @@ function setupRingTouch(ring, items, getCurrent, total, go) {
   }, true);
 }
 
-function setupLightbox(items, setActive) {
+/* ---------- Foto ampliada (galeria, mural e polaroid usam a mesma) ---------- */
+function setupLightbox() {
   const dialog = $('.js-lightbox');
-  if (!dialog || typeof dialog.showModal !== 'function') return;
+  if (!dialog || typeof dialog.showModal !== 'function') return () => {};
   const img = $('.js-lb-img');
   const caption = $('.js-lb-caption');
+  const arrows = [$('.js-lb-prev'), $('.js-lb-next')];
+  let photos = [];
   let index = 0;
+  let onChange = null;
   const show = (i) => {
-    index = (i + items.length) % items.length;
-    const source = $('img', items[index]);
+    index = (i + photos.length) % photos.length;
+    const source = photos[index];
     img.src = source.currentSrc || source.src;
     img.alt = source.alt;
     caption.textContent = source.alt;
+    if (onChange) onChange(index);
   };
-  items.forEach((item, i) => $('.ring__btn', item).addEventListener('click', () => { setActive(i); show(i); dialog.showModal(); }));
   $('.js-lb-close').addEventListener('click', () => dialog.close());
-  $('.js-lb-prev').addEventListener('click', () => show(index - 1));
-  $('.js-lb-next').addEventListener('click', () => show(index + 1));
+  arrows[0].addEventListener('click', () => show(index - 1));
+  arrows[1].addEventListener('click', () => show(index + 1));
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('keydown', (event) => {
+    if (photos.length < 2) return;
     if (event.key === 'ArrowRight') show(index + 1);
     if (event.key === 'ArrowLeft') show(index - 1);
   });
+  return (list, start, change = null) => {
+    photos = list;
+    onChange = change;
+    arrows.forEach((arrow) => { arrow.hidden = list.length < 2; });
+    show(start);
+    dialog.showModal();
+  };
+}
+
+// Fotos soltas (polaroid e mural): cada seção vira um álbum no ampliador.
+function setupZoomPhotos(openLightbox) {
+  const groups = new Map();
+  $$('.js-zoom').forEach((btn) => {
+    const section = btn.closest('section') || document.body;
+    if (!groups.has(section)) groups.set(section, []);
+    groups.get(section).push(btn);
+  });
+  groups.forEach((buttons) => {
+    const photos = buttons.map((btn) => $('img', btn));
+    buttons.forEach((btn, i) => btn.addEventListener('click', () => openLightbox(photos, i)));
+  });
+}
+
+/* ---------- Linha do tempo que preenche ao rolar ---------- */
+const TIMELINE_ANCHOR = 0.6;
+
+function setupTimeline() {
+  const timeline = $('.js-timeline');
+  if (!timeline || reduceMotion) return null;
+  return () => {
+    const rect = timeline.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+    const progress = clamp((window.innerHeight * TIMELINE_ANCHOR - rect.top) / rect.height, 0, 1);
+    timeline.style.setProperty('--p', progress.toFixed(3));
+  };
 }
 
 /* ---------- Loop de rolagem ---------- */
@@ -399,7 +440,9 @@ function init() {
   setupFlips();
   setupSchedule();
   setupReveal();
-  setupScrollLoop([setupWordReveal(), setupGallery()]);
+  const openLightbox = setupLightbox();
+  setupZoomPhotos(openLightbox);
+  setupScrollLoop([setupWordReveal(), setupGallery(openLightbox), setupTimeline()]);
   const year = $('.js-year');
   if (year) year.textContent = String(new Date().getFullYear());
 }
