@@ -11,7 +11,7 @@
 
 ## Confirmar com o cliente
 - [x] 1998 confirmado pelo histórico de atleta (início no jiu-jitsu em 10/12/1998)
-- [ ] Histórico diz "professor responsável pela Strike Thai desde 2006" e a mensagem diz que chegou a Itaí em 2009: a linha do tempo mostra os dois. Está certo?
+- [x] 2006: professor responsável pela **Strike Thai Itaí** (a Strike Thai MMA Team tem como responsável o Prof. Ricardo Mirrado). Texto corrigido; resto da linha do tempo aprovado.
 - [ ] Pode citar o psicólogo Lucas Carpanezi Ruiz no projeto Lutando pela Vida (2017)?
 - [ ] Pode mostrar o telefone e o nome da Aline Ribeiro e o e-mail digo.jj@hotmail.com no rodapé?
 - [ ] MMA: tem turma própria ou é o "Combate"/"Sparring" das 21h? (hoje o card do MMA mostra esses dois treinos)
