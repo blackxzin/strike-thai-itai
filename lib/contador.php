@@ -8,9 +8,9 @@ const TIPOS = ['visita', 'whatsapp'];
 const ORIGENS = [
     'google' => 'Google',
     'instagram' => 'Instagram',
-    'whatsapp' => 'WhatsApp',
+    'whatsapp' => 'WhatsApp (link marcado)',
     'facebook' => 'Facebook',
-    'outros' => 'Link direto ou outros',
+    'outros' => 'WhatsApp ou link direto',
 ];
 
 function pasta_dados(): string
