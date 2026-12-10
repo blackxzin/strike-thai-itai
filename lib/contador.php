@@ -8,7 +8,6 @@ const TIPOS = ['visita', 'whatsapp'];
 const ORIGENS = [
     'google' => 'Google',
     'instagram' => 'Instagram',
-    'whatsapp' => 'WhatsApp (link marcado)',
     'facebook' => 'Facebook',
     'outros' => 'WhatsApp ou link direto',
 ];

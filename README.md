@@ -20,4 +20,4 @@ Projeto estático na Vercel, conectado ao GitHub: cada push na `main` publica.
 
 ## Painel de visitas
 
-`/painel/` (PHP, só na Hostinger) mostra visitas, origem e cliques no WhatsApp. A senha é criada no primeiro acesso. Os dados ficam em `strike-dados/`, fora da pasta pública; apagar `senha.json` ali permite criar uma senha nova. Para saber a origem com certeza, divulgar o link com `?origem=instagram` ou `?origem=whatsapp`.
+`/painel/` (PHP, só na Hostinger) mostra visitas, origem e cliques no WhatsApp. A senha é criada no primeiro acesso. Os dados ficam em `strike-dados/`, fora da pasta pública; apagar `senha.json` ali permite criar uma senha nova. Usa-se o link normal; visitas vindas do WhatsApp entram em "WhatsApp ou link direto".
